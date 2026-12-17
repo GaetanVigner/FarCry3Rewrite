@@ -32,6 +32,7 @@ rexglue_setup_target(farcry3)
 set(FARCRY3_ANY360_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../Any360" CACHE PATH "Any360 checkout")
 add_subdirectory("${FARCRY3_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(farcry3 PRIVATE any360_host_rexglue)
+any360_bind_xapi_fibers(farcry3 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 
 # -DFARCRY3_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.
