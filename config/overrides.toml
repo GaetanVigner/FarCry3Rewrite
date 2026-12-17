@@ -1,0 +1,25 @@
+# Manual analysis fixes for Far Cry 3 (default.xex).
+
+[functions]
+# Branch targets the analyzer does not reach.
+0x823FAB70 = {}
+0x824572B8 = {}
+0x82A029C0 = {}
+0x82AC14E0 = {}
+0x82BF6358 = {}
+0x82BF6CD8 = {}
+0x82E4CD30 = {}
+0x83772748 = {}
+0x8378FC88 = {}
+0x837B37D8 = {}
+0x837B3848 = {}
+0x837B3C08 = {}
+0x837C26C0 = {}
+0x837DDC90 = {}
+0x837DDCA0 = {}
+0x837DDCF8 = {}
+0x83A268A0 = {}
+0x837B3858 = {}
+0x8363CE50 = {}
+# A leaf whose branches reach past its first blr (find-missing-functions ends it there).
+0x83B7B7B8 = { end = 0x83B7B7F4 }
