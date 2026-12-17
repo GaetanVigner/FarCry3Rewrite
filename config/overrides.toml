@@ -23,3 +23,5 @@
 0x8363CE50 = {}
 # A leaf whose branches reach past its first blr (find-missing-functions ends it there).
 0x83B7B7B8 = { end = 0x83B7B7F4 }
+# A function whose .pdata stops at 0x83493D58: its second chunk (to the shared epilogue at 0x83494044) is its own.
+0x83493B70 = { end = 0x83494068 }
