@@ -1,6 +1,6 @@
 # Generates the recompiled C++ (generated\default) from game\default.xex with the ReXGlue codegen.
 # game\ is your own copy of the disc (a folder or a junction to it); nothing of the game is in this repository.
-param([string]$Sdk = 'F:\Crackdown\crackdown-xbox360-recompiled\tools\rexglue\win-amd64')
+param([string]$Sdk = 'F:\Any360\rexglue-sdk\win-amd64', [switch]$Force)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 if (-not (Test-Path (Join-Path $root 'game\default.xex'))) {
@@ -8,7 +8,8 @@ if (-not (Test-Path (Join-Path $root 'game\default.xex'))) {
 }
 Push-Location $root
 try {
-    & (Join-Path $Sdk 'bin\rexglue.exe') codegen farcry3_manifest.toml
+    $extra = if ($Force) { @('--force', '--ignore-stamp') } else { @() }
+    & (Join-Path $Sdk 'bin\rexglue.exe') codegen @extra farcry3_manifest.toml
     if ($LASTEXITCODE) { throw "Codegen failed ($LASTEXITCODE)" }
 } finally {
     Pop-Location
