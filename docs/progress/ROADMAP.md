@@ -1,6 +1,6 @@
 # Far Cry 3: roadmap
 
-Generated on 2026-12-17 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-18 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
@@ -59,6 +59,10 @@ No library range is named yet for this title (titles/farcry3/modules.json in Any
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).
 
+## 6. This title
+
+- the opening once the dispatcher deadlock is fixed, then playable
+
 ## Known problems
 
-- Blocked at the first fiber switch: every Dunia job thread faults in XAPI SwitchToFiber (sub_8363CE50, start thunk 0x8363CE40) 13 s after boot; waits for Any360's host fiber switch
+- on Any360 0.1.896 with guest fibers: title screen, main menu and New Game at 30 FPS; the new game's loading screen deadlocks about 62 s after boot (ObjectManager::SetEvent faults on a watched page while holding the dispatcher lock, while the interrupt thread holds the runtime's global lock and waits for it)
