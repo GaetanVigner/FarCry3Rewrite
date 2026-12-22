@@ -8,6 +8,8 @@
 **Far Cry 3 on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the first open world among the toolkit's titles and the first LZX-compressed executable.
 
 <!-- title_readme:header end -->
+**Status: Non-functional.** Boots through the menu into the opening cutscene on Any360 0.1.968, but the picture is broken (trails, stale background, black bottom rows) and it runs at about 6 FPS; not playable yet.
+
 <!-- title_readme:badges begin feeb9209 -->
 [![Latest release](https://img.shields.io/github/v/release/GaetanVigner/FarCry3Rewrite?label=release)](https://github.com/GaetanVigner/FarCry3Rewrite/releases/latest) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
