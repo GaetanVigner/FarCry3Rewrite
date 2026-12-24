@@ -64,6 +64,26 @@ ANY360_XDK_BIND(836605B0, D3dState<::any360::host::rexglue::xdk::d3d_state::Fiel
 ANY360_XDK_BIND(83660610, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kHiZControlBit5>>)
 ANY360_XDK_BIND(83660640, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kHiZControlByte1>>)
 
+ANY360_XDK_BIND(8365EF18, D3dState<::any360::host::rexglue::xdk::d3d_state::BlendField<::any360::xdk::D3dBlendField::kColorOperation>>)  // SetRenderState_BlendOp
+ANY360_XDK_BIND(8365EFA8, D3dState<::any360::host::rexglue::xdk::d3d_state::BlendField<::any360::xdk::D3dBlendField::kColorSource>>)  // SetRenderState_SrcBlend
+ANY360_XDK_BIND(8365F038, D3dState<::any360::host::rexglue::xdk::d3d_state::BlendField<::any360::xdk::D3dBlendField::kColorDestination>>)  // SetRenderState_DestBlend
+ANY360_XDK_BIND(8365F0C8, D3dState<::any360::host::rexglue::xdk::d3d_state::BlendField<::any360::xdk::D3dBlendField::kAlphaOperation>>)  // SetRenderState_BlendOpAlpha
+ANY360_XDK_BIND(8365F138, D3dState<::any360::host::rexglue::xdk::d3d_state::BlendField<::any360::xdk::D3dBlendField::kAlphaSource>>)  // SetRenderState_SrcBlendAlpha
+ANY360_XDK_BIND(8365F1A8, D3dState<::any360::host::rexglue::xdk::d3d_state::BlendField<::any360::xdk::D3dBlendField::kAlphaDestination>>)  // SetRenderState_DestBlendAlpha
+ANY360_XDK_BIND(8365F518, D3dState<::any360::host::rexglue::xdk::d3d_state::ZEnable>)  // SetRenderState_ZEnable
+ANY360_XDK_BIND(8365F7D8, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kStencilRef>>)  // SetRenderState_StencilRef
+ANY360_XDK_BIND(8365F7F8, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kStencilMask>>)  // SetRenderState_StencilMask
+ANY360_XDK_BIND(8365F818, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kStencilWriteMask>>)  // SetRenderState_StencilWriteMask
+ANY360_XDK_BIND(8365F838, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kCcwStencilRef>>)  // SetRenderState_CCW_StencilRef
+ANY360_XDK_BIND(8365F858, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kCcwStencilMask>>)  // SetRenderState_CCW_StencilMask
+ANY360_XDK_BIND(8365F878, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kCcwStencilWriteMask>>)  // SetRenderState_CCW_StencilWriteMask
+ANY360_XDK_BIND(8365FCE0, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kWrap1>>)  // SetRenderState_Wrap1
+ANY360_XDK_BIND(8365FD08, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kWrap2>>)  // SetRenderState_Wrap2
+ANY360_XDK_BIND(8365FD30, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kWrap3>>)  // SetRenderState_Wrap3
+ANY360_XDK_BIND(8365FD58, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kWrap4>>)  // SetRenderState_Wrap4
+ANY360_XDK_BIND(8365FD80, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kWrap5>>)  // SetRenderState_Wrap5
+ANY360_XDK_BIND(8365FDA8, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kWrap6>>)  // SetRenderState_Wrap6
+
 // D3D resources' reference counts and vertex buffer unlock, the upload of the dirty shader constants of a word, the
 // shaders' link (this build's arguments: r3-r6).
 ANY360_D3D_BIND(83653FF8, ResourceAddRefOrOriginal)    // D3DResource_AddRef
@@ -122,4 +142,23 @@ ANY360_D3D_CASE(f836541a0, "D3DVertexBuffer_Unlock", __imp__sub_836541A0, State<
 ANY360_D3D_CASE(f83667a38, "D3D dirty words (PM4)", __imp__sub_83667A38, DirtyUpload<48, true>);
 ANY360_D3D_CASE(f83667a38_records, "D3D dirty words (records)", __imp__sub_83667A38, DirtyUpload<48, true, true>);
 ANY360_D3D_CASE(f836686d0, "D3D_LinkShaders", __imp__sub_836686D0, state::ShaderLink);
+ANY360_D3D_CASE(f8365ef18, "D3DDevice_SetRenderState_BlendOp", __imp__sub_8365EF18, State<xs::BlendField<::any360::xdk::D3dBlendField::kColorOperation>, cs::Blend>);
+ANY360_D3D_CASE(f8365efa8, "D3DDevice_SetRenderState_SrcBlend", __imp__sub_8365EFA8, State<xs::BlendField<::any360::xdk::D3dBlendField::kColorSource>, cs::Blend>);
+ANY360_D3D_CASE(f8365f038, "D3DDevice_SetRenderState_DestBlend", __imp__sub_8365F038, State<xs::BlendField<::any360::xdk::D3dBlendField::kColorDestination>, cs::Blend>);
+ANY360_D3D_CASE(f8365f0c8, "D3DDevice_SetRenderState_BlendOpAlpha", __imp__sub_8365F0C8, State<xs::BlendField<::any360::xdk::D3dBlendField::kAlphaOperation>, cs::Blend>);
+ANY360_D3D_CASE(f8365f138, "D3DDevice_SetRenderState_SrcBlendAlpha", __imp__sub_8365F138, State<xs::BlendField<::any360::xdk::D3dBlendField::kAlphaSource>, cs::Blend>);
+ANY360_D3D_CASE(f8365f1a8, "D3DDevice_SetRenderState_DestBlendAlpha", __imp__sub_8365F1A8, State<xs::BlendField<::any360::xdk::D3dBlendField::kAlphaDestination>, cs::Blend>);
+ANY360_D3D_CASE(f8365f518, "D3DDevice_SetRenderState_ZEnable", __imp__sub_8365F518, State<xs::ZEnable, cs::RenderStateFields>);
+ANY360_D3D_CASE(f8365f7d8, "D3DDevice_SetRenderState_StencilRef", __imp__sub_8365F7D8, State<xs::Field<::any360::xdk::d3d_fields::kStencilRef>, cs::FieldInputs<::any360::xdk::d3d_fields::kStencilRef>>);
+ANY360_D3D_CASE(f8365f7f8, "D3DDevice_SetRenderState_StencilMask", __imp__sub_8365F7F8, State<xs::Field<::any360::xdk::d3d_fields::kStencilMask>, cs::FieldInputs<::any360::xdk::d3d_fields::kStencilMask>>);
+ANY360_D3D_CASE(f8365f818, "D3DDevice_SetRenderState_StencilWriteMask", __imp__sub_8365F818, State<xs::Field<::any360::xdk::d3d_fields::kStencilWriteMask>, cs::FieldInputs<::any360::xdk::d3d_fields::kStencilWriteMask>>);
+ANY360_D3D_CASE(f8365f838, "D3DDevice_SetRenderState_CCW_StencilRef", __imp__sub_8365F838, State<xs::Field<::any360::xdk::d3d_fields::kCcwStencilRef>, cs::FieldInputs<::any360::xdk::d3d_fields::kCcwStencilRef>>);
+ANY360_D3D_CASE(f8365f858, "D3DDevice_SetRenderState_CCW_StencilMask", __imp__sub_8365F858, State<xs::Field<::any360::xdk::d3d_fields::kCcwStencilMask>, cs::FieldInputs<::any360::xdk::d3d_fields::kCcwStencilMask>>);
+ANY360_D3D_CASE(f8365f878, "D3DDevice_SetRenderState_CCW_StencilWriteMask", __imp__sub_8365F878, State<xs::Field<::any360::xdk::d3d_fields::kCcwStencilWriteMask>, cs::FieldInputs<::any360::xdk::d3d_fields::kCcwStencilWriteMask>>);
+ANY360_D3D_CASE(f8365fce0, "D3DDevice_SetRenderState_Wrap1", __imp__sub_8365FCE0, State<xs::Field<::any360::xdk::d3d_fields::kWrap1>, cs::FieldInputs<::any360::xdk::d3d_fields::kWrap1>>);
+ANY360_D3D_CASE(f8365fd08, "D3DDevice_SetRenderState_Wrap2", __imp__sub_8365FD08, State<xs::Field<::any360::xdk::d3d_fields::kWrap2>, cs::FieldInputs<::any360::xdk::d3d_fields::kWrap2>>);
+ANY360_D3D_CASE(f8365fd30, "D3DDevice_SetRenderState_Wrap3", __imp__sub_8365FD30, State<xs::Field<::any360::xdk::d3d_fields::kWrap3>, cs::FieldInputs<::any360::xdk::d3d_fields::kWrap3>>);
+ANY360_D3D_CASE(f8365fd58, "D3DDevice_SetRenderState_Wrap4", __imp__sub_8365FD58, State<xs::Field<::any360::xdk::d3d_fields::kWrap4>, cs::FieldInputs<::any360::xdk::d3d_fields::kWrap4>>);
+ANY360_D3D_CASE(f8365fd80, "D3DDevice_SetRenderState_Wrap5", __imp__sub_8365FD80, State<xs::Field<::any360::xdk::d3d_fields::kWrap5>, cs::FieldInputs<::any360::xdk::d3d_fields::kWrap5>>);
+ANY360_D3D_CASE(f8365fda8, "D3DDevice_SetRenderState_Wrap6", __imp__sub_8365FDA8, State<xs::Field<::any360::xdk::d3d_fields::kWrap6>, cs::FieldInputs<::any360::xdk::d3d_fields::kWrap6>>);
 }  // namespace
