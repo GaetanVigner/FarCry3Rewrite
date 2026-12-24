@@ -16,6 +16,9 @@ set(FARCRY3_SOURCES
     src/any360_graphics.cpp
     src/any360_system.cpp
     src/input_lock.cpp
+    src/xdk_natives.cpp
+    src/prompts.cpp
+    src/prompts_bind.cpp
 )
 
 if(WIN32)
@@ -34,6 +37,20 @@ add_subdirectory("${FARCRY3_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(farcry3 PRIVATE any360_host_rexglue)
 any360_bind_xapi_fibers(farcry3 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 any360_bind_xdk_crt(farcry3 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+any360_bind_d3d_textures(farcry3 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+
+# The prompt adapter through the ABI (tests/prompts_tests.cpp): ctest in the build folder.
+enable_testing()
+add_executable(farcry3_prompts_tests tests/prompts_tests.cpp src/prompts.cpp src/prompts_bind.cpp)
+target_include_directories(farcry3_prompts_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+target_link_libraries(farcry3_prompts_tests PRIVATE any360_host_rexglue rex::runtime)
+target_compile_options(farcry3_prompts_tests PRIVATE -Wall -Wextra)
+if(WIN32)
+  add_custom_command(TARGET farcry3_prompts_tests POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_RUNTIME_DLLS:farcry3_prompts_tests> $<TARGET_FILE_DIR:farcry3_prompts_tests>
+    COMMAND_EXPAND_LISTS)
+endif()
+add_test(NAME farcry3_prompts_tests COMMAND farcry3_prompts_tests)
 
 # -DFARCRY3_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.
