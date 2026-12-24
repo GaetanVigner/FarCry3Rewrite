@@ -6,6 +6,7 @@
 // title binds (Any360's db/xdk.json).
 // The D3D state setters read the device's fields through this runtime's layout (src/d3d_layout.h, generated from
 // Any360's titles/farcry3/d3d_layout.json); every field the ones below read is mapped there.
+#include "any360/host/d3d_draw.h"
 #include "any360/host/xdk_natives.h"
 #include "d3d_layout.h"
 
@@ -63,6 +64,19 @@ ANY360_XDK_BIND(836605B0, D3dState<::any360::host::rexglue::xdk::d3d_state::Fiel
 ANY360_XDK_BIND(83660610, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kHiZControlBit5>>)
 ANY360_XDK_BIND(83660640, D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::kHiZControlByte1>>)
 
+// D3D resources' reference counts and vertex buffer unlock, the upload of the dirty shader constants of a word, the
+// shaders' link (this build's arguments: r3-r6).
+ANY360_D3D_BIND(83653FF8, ResourceAddRefOrOriginal)    // D3DResource_AddRef
+ANY360_D3D_BIND(83654E48, ResourceReleaseOrOriginal)   // D3DResource_Release
+ANY360_XDK_BIND(836541A0, D3dState<::any360::host::rexglue::xdk::d3d_state::VertexBufferUnlock>)  // D3DVertexBuffer_Unlock
+ANY360_XDK_BIND_WITH(83667A38, D3dDirtyWords, farcry3_d3d::kLayout.command_cursor)   // D3D dirty words
+ANY360_D3D_BIND(836686D0, LinkShadersOrOriginal)       // D3D_LinkShaders
+
+// The function D3DResource_Release calls on a resource whose count reached 0.
+extern "C" void sub_83654BA0(PPCContext& __restrict ctx, uint8_t* base);
+[[maybe_unused]] static const bool kDestroyResourceSet =
+    (::any360::host::rexglue::d3d_draw::g_runtime.destroy_resource = &sub_83654BA0, true);
+
 // The self-test's cases of the D3D replacements above (any360_d3d_selftest): the title's own code and the
 // replacement on generated inputs, on a copy of the device.
 #include "any360/host/d3d_cases.h"
@@ -102,4 +116,10 @@ ANY360_D3D_CASE(f836605e0, "D3DDevice_SetRenderState_HiZControlBit2", __imp__sub
 ANY360_D3D_CASE(f836605b0, "D3DDevice_SetRenderState_HiZControlBit3", __imp__sub_836605B0, State<xs::Field<::any360::xdk::d3d_fields::kHiZControlBit3>, cs::FieldInputs<::any360::xdk::d3d_fields::kHiZControlBit3>>);
 ANY360_D3D_CASE(f83660610, "D3DDevice_SetRenderState_HiZControlBit5", __imp__sub_83660610, State<xs::Field<::any360::xdk::d3d_fields::kHiZControlBit5>, cs::FieldInputs<::any360::xdk::d3d_fields::kHiZControlBit5>>);
 ANY360_D3D_CASE(f83660640, "D3DDevice_SetRenderState_HiZControlByte1", __imp__sub_83660640, State<xs::Field<::any360::xdk::d3d_fields::kHiZControlByte1>, cs::FieldInputs<::any360::xdk::d3d_fields::kHiZControlByte1>>);
+ANY360_D3D_CASE(f83653ff8, "D3DResource_AddRef", __imp__sub_83653FF8, state::ResourceRefCountCase<false>);
+ANY360_D3D_CASE(f83654e48, "D3DResource_Release", __imp__sub_83654E48, state::ResourceRefCountCase<true>);
+ANY360_D3D_CASE(f836541a0, "D3DVertexBuffer_Unlock", __imp__sub_836541A0, State<xs::VertexBufferUnlock, cs::VertexBufferUnlocks>);
+ANY360_D3D_CASE(f83667a38, "D3D dirty words (PM4)", __imp__sub_83667A38, DirtyUpload<48, true>);
+ANY360_D3D_CASE(f83667a38_records, "D3D dirty words (records)", __imp__sub_83667A38, DirtyUpload<48, true, true>);
+ANY360_D3D_CASE(f836686d0, "D3D_LinkShaders", __imp__sub_836686D0, state::ShaderLink);
 }  // namespace
