@@ -7,6 +7,7 @@
 // The D3D state setters read the device's fields through this runtime's layout (src/d3d_layout.h, generated from
 // Any360's titles/farcry3/d3d_layout.json); every field the ones below read is mapped there.
 #include "any360/host/d3d_draw.h"
+#include "any360/host/xdk_cases.h"
 #include "any360/host/xdk_natives.h"
 #include "d3d_layout.h"
 
@@ -21,7 +22,11 @@ ANY360_XDK_BIND(83610FB0, CrtStrchr)    // strchr
 ANY360_XDK_BIND(8360EF50, CrtIsnan)     // _isnan
 static constexpr ::any360::xdk::CrtAtan2Build kAtan2{0x83E2BF80};
 ANY360_XDK_BIND_WITH(83610588, CrtAtan2, kAtan2)   // atan2
+ANY360_XDK_BIND(8361A2F8, CrtAddExp)    // _add_exp
+ANY360_XDK_BIND(8361A330, CrtSptype)    // _sptype
 // Native only with --any360_xdk_unchecked=true.
+ANY360_XDK_BIND(83611AF8, CrtWcsstrNative)    // wcsstr
+ANY360_XDK_BIND(83D48B60, CrtMemmoveSNative)  // memmove_s
 ANY360_XDK_BIND(83611D88, CrtFloorNative)   // floor
 
 // XAPI
@@ -161,4 +166,6 @@ ANY360_D3D_CASE(f8365fd30, "D3DDevice_SetRenderState_Wrap3", __imp__sub_8365FD30
 ANY360_D3D_CASE(f8365fd58, "D3DDevice_SetRenderState_Wrap4", __imp__sub_8365FD58, State<xs::Field<::any360::xdk::d3d_fields::kWrap4>, cs::FieldInputs<::any360::xdk::d3d_fields::kWrap4>>);
 ANY360_D3D_CASE(f8365fd80, "D3DDevice_SetRenderState_Wrap5", __imp__sub_8365FD80, State<xs::Field<::any360::xdk::d3d_fields::kWrap5>, cs::FieldInputs<::any360::xdk::d3d_fields::kWrap5>>);
 ANY360_D3D_CASE(f8365fda8, "D3DDevice_SetRenderState_Wrap6", __imp__sub_8365FDA8, State<xs::Field<::any360::xdk::d3d_fields::kWrap6>, cs::FieldInputs<::any360::xdk::d3d_fields::kWrap6>>);
+ANY360_D3D_CASE(f8361a2f8, "_add_exp", __imp__sub_8361A2F8, CrtAddExpCase);
+ANY360_D3D_CASE(f8361a330, "_sptype", __imp__sub_8361A330, CrtDoubleToR3<&::any360::xdk::CrtSptype>);
 }  // namespace
