@@ -1,19 +1,20 @@
 # Far Cry 3: roadmap
 
-Generated on 2026-12-18 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-25 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
-308 of 326 imports run on `any360::sys`; 18 do not yet.
+306 of 326 imports run on `any360::sys`; 20 do not yet.
 
-| Group | Calls to switch | Of which Any360 already has | Missing in Any360 |
-|---|---|---|---|
-| xam | 13 | 0 | 13 |
-| audio | 5 | 0 | 5 |
+| Group | Calls to switch | Opt-in | Ready in Any360 | In Any360, not bound | Missing in Any360 |
+|---|---|---|---|---|---|
+| xam | 3 | 0 | 0 | 0 | 3 |
+| audio | 5 | 0 | 0 | 0 | 5 |
+| video | 12 | 0 | 0 | 12 | 0 |
 
-<details><summary>xam: 13 calls</summary>
+<details><summary>xam: 3 calls</summary>
 
-`NetDll_XHttpCloseHandle` (stub) `NetDll_XHttpConnect` (stub) `NetDll_XHttpCrackUrl` (stub) `NetDll_XHttpDoWork` (stub) `NetDll_XHttpOpenRequest` (stub) `NetDll_XHttpQueryHeaders` (stub) `NetDll_XHttpReadData` (stub) `NetDll_XHttpReceiveResponse` (stub) `NetDll_XHttpSendRequest` (stub) `NetDll_XHttpSetOption` (stub) `NetDll_XHttpSetStatusCallback` (stub) `NetDll_XHttpShutdown` (stub) `NetDll_XHttpWriteData` (stub)
+`NetDll_XNetGetConnectStatus` (stub) `NetDll_XNetRegisterKey` (stub) `NetDll_XNetUnregisterKey` (stub)
 
 </details>
 
@@ -23,14 +24,21 @@ Generated on 2026-12-18 with [PROGRESS.md](PROGRESS.md). The rewrite is done whe
 
 </details>
 
+<details><summary>video: 12 calls</summary>
+
+`VdEnableDisableClockGating` (unbound) `VdGetCurrentDisplayGamma` (unbound) `VdGetCurrentDisplayInformation` (unbound) `VdIsHSIOTrainingSucceeded` (unbound) `VdPersistDisplay` (unbound) `VdQueryVideoFlags` (unbound) `VdQueryVideoMode` (unbound) `VdRetrainEDRAM` (unbound) `VdRetrainEDRAMWorker` (unbound) `VdSetDisplayMode` (unbound) `VdSetDisplayModeOverride` (unbound) `XGetVideoMode` (unbound)
+
+</details>
+
 ## 2. Graphics on any360::gfx
 
 The title draws through `any360::gfx`: by default (`--any360_gpu=false` for ReXGlue's GPU).
 
-GPU features `any360::gfx` does not handle yet (0 of 285; none stops this title today, each is one a title may need):
+GPU features `any360::gfx` does not handle yet (1 of 286; none stops this title today, each is one a title may need):
 
 | Family | Features |
 |---|---|
+| texture formats | k_1_REVERSE |
 
 ## 3. Any360 as the host
 
@@ -47,22 +55,44 @@ Shared by every title (Any360's own roadmap); the title follows once they land.
 
 ## 4. Library and middleware code
 
-No library range is named yet for this title (titles/farcry3/modules.json in Any360): the first step is recognising the SDK code (D3D runtime, CRT, audio and video middleware) so it is not decompiled as game code.
+SDK code linked into the executable is not decompiled: Any360 provides the same service natively and the whole range goes.
+
+| Library range | Functions | Instructions | Replaced | Verified in the sandbox | Left |
+|---|---|---|---|---|---|
+| XDK audio (XAudio, XMA) | 972 | 67,537 | 0 | 0 | 972 |
+| XDK D3D runtime | 639 | 38,961 | 0 | 0 | 639 |
+| C runtime (CRT) | 516 | 30,618 | 0 | 0 | 516 |
+| XAPI (Win32 layer over the kernel and XAM) | 410 | 25,174 | 0 | 0 | 410 |
+| libpng 1.2.15 | 182 | 17,866 | 0 | 0 | 182 |
+| XDK D3DX and XGraphics (shader compiler) | 357 | 16,984 | 0 | 0 | 357 |
+| XDK Xbox Live and voice (XOnline, XHV) | 213 | 13,257 | 0 | 0 | 213 |
+| zlib 1.2.5 | 78 | 8,094 | 0 | 0 | 78 |
+| zlib 1.2.3 | 31 | 6,252 | 0 | 0 | 31 |
+
+Third-party middleware the game links (physics, AI, scripting, video and the like) is neither the game's own code nor something Any360 provides. It is not rewritten function by function: it stays recompiled, or is replaced by the vendor's library for the target platform (or an open implementation) once the game's code around it is portable.
+
+| Middleware | Functions | Instructions |
+|---|---|---|
+| Quazal Rendez-Vous (OnlineCore and Rendez-Vous client) | 6,251 | 228,578 |
+| Havok Physics 2010.2.0 | 2,242 | 145,341 |
+| Lua 5.1 | 552 | 26,648 |
+| libcurl (version not established) | 226 | 21,617 |
+| Bink video | 136 | 17,566 |
 
 ## 5. Game code as portable C++
 
-165,696 of 165,696 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+152,891 of 152,891 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
-| default.xex (the game) | 165,696 | 6,911,362 | 0 | 0 |
+| default.xex (the game) | 152,891 | 6,246,869 | 0 | 0 |
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).
 
 ## 6. This title
 
-- the opening once the dispatcher deadlock is fixed, then playable
+- the in-game picture (trails of the frames before, a white and green band over the bottom rows) and its frame rate; then playable
 
 ## Known problems
 
-- on Any360 0.1.896 with guest fibers: title screen, main menu and New Game at 30 FPS; the new game's loading screen deadlocks about 62 s after boot (ObjectManager::SetEvent faults on a watched page while holding the dispatcher lock, while the interrupt thread holds the runtime's global lock and waits for it)
+- the title screen, the main menu, New Game and the first scene are reached, but the in-game picture is broken: the frames before leave trails and a white and green band covers about the bottom 70 rows (seen on Any360 0.1.1025 and 0.1.1392); about 6 FPS in game on 0.1.1025

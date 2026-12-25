@@ -1,17 +1,19 @@
 {
  "title": "Far Cry 3",
- "date": "2026-12-18",
- "any360": "0.1.899 (69922b50)",
+ "date": "2026-12-25",
+ "any360": "0.1.1025 (b66f1eef)",
  "system_calls": {
   "total": 326,
-  "any360": 308,
+  "any360": 306,
+  "opt-in": 0,
   "ready": 0,
+  "unbound": 12,
   "runtime": 0,
-  "stub": 18,
+  "stub": 8,
   "missing": 0
  },
  "gpu_units": {
-  "total": 285,
+  "total": 286,
   "native": 285,
   "bound": true
  },
@@ -19,21 +21,25 @@
   "total": 165696,
   "native": 0,
   "verified": 0,
-  "library": 0,
-  "middleware": 0,
-  "recompiled": 165696
+  "library": 3398,
+  "middleware": 9407,
+  "recompiled": 152891
  },
  "game_functions": {
-  "total": 165696,
+  "total": 152891,
   "native": 0,
   "verified": 0
+ },
+ "engine_functions": {
+  "recognised": 0,
+  "native": 0
  },
  "instructions": {
   "total": 6911362,
   "native": 0,
   "verified": 0,
-  "library": 0,
-  "middleware": 0,
-  "recompiled": 6911362
+  "library": 224743,
+  "middleware": 439750,
+  "recompiled": 6246869
  }
 }

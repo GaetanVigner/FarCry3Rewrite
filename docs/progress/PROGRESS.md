@@ -1,6 +1,6 @@
 # Far Cry 3: rewrite progress
 
-Generated on 2026-12-18 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.899 (69922b50). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-12-25 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.1025 (b66f1eef). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -8,29 +8,29 @@ Generated on 2026-12-18 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 
 | Axis | Done | Of | Share | Notes |
 |---|---|---|---|---|
-| System calls on `any360::sys` | 308 | 326 | 94% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
-| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 285 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU) |
+| System calls on `any360::sys` | 306 | 326 | 94% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
+| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 286 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU) |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 0 | 165,696 | 0% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 0 | 0 | 0% | replaced as units, not decompiled |
-| Middleware functions (third-party physics, AI, scripting, video) | - | 0 | - | kept recompiled or relinked from the vendor's library, not rewritten |
+| Game functions rewritten in C++ | 0 | 152,891 | 0% | 0 more verified against the original in the sandbox |
+| Library functions (SDK, middleware) replaced | 0 | 3,398 | 0% | replaced as units, not decompiled |
+| Middleware functions (third-party physics, AI, scripting, video) | - | 9,407 | - | kept recompiled or relinked from the vendor's library, not rewritten |
 | Instructions of rewritten functions | 0 | 6,911,362 | 0% | PowerPC instructions of the original |
 
 ## System calls
 
-The 326 kernel and XAM functions the title imports, by the group a title switches to `any360::sys` at once. **any360**: on any360::sys in this title. **ready**: native in Any360, not switched on in this title yet. **runtime**: ReXGlue's runtime. **stub**: a stub in every runtime. **missing**: provided by nothing.
+The 326 kernel and XAM functions the title imports, by the group a title switches to `any360::sys` at once. **any360**: on any360::sys in this title. **opt-in**: bound to any360::sys behind a flag that is off by default: ReXGlue's runtime answers it. **ready**: native in Any360, its binding not in this title yet. **unbound**: native in Any360, bound by nothing yet: ReXGlue's runtime answers it. **runtime**: ReXGlue's runtime, not in Any360. **stub**: a stub in every runtime. **missing**: provided by nothing.
 
-| Group | any360 | ready | runtime | stub | missing | Total |
-|---|---|---|---|---|---|---|
-| stateless | 39 | 0 | 0 | 0 | 0 | 39 |
-| files | 26 | 0 | 0 | 0 | 0 | 26 |
-| objects | 25 | 0 | 0 | 0 | 0 | 25 |
-| threads | 34 | 0 | 0 | 0 | 0 | 34 |
-| memory | 21 | 0 | 0 | 0 | 0 | 21 |
-| xam | 117 | 0 | 0 | 13 | 0 | 130 |
-| input | 4 | 0 | 0 | 0 | 0 | 4 |
-| audio | 20 | 0 | 0 | 5 | 0 | 25 |
-| video | 22 | 0 | 0 | 0 | 0 | 22 |
+| Group | any360 | opt-in | ready | unbound | runtime | stub | missing | Total |
+|---|---|---|---|---|---|---|---|---|
+| stateless | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 39 |
+| files | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 |
+| objects | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 25 |
+| threads | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 34 |
+| memory | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 21 |
+| xam | 127 | 0 | 0 | 0 | 0 | 3 | 0 | 130 |
+| input | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| audio | 20 | 0 | 0 | 0 | 0 | 5 | 0 | 25 |
+| video | 10 | 0 | 0 | 12 | 0 | 0 | 0 | 22 |
 
 <details><summary>Every call</summary>
 
@@ -193,39 +193,39 @@ The 326 kernel and XAM functions the title imports, by the group a title switche
 | xam | xam | `NetDll_WSASetLastError` | any360 |
 | xam | xam | `NetDll_WSAStartup` | any360 |
 | xam | xam | `NetDll_WSAWaitForMultipleEvents` | any360 |
-| xam | xam | `NetDll_XHttpCloseHandle` | stub |
-| xam | xam | `NetDll_XHttpConnect` | stub |
-| xam | xam | `NetDll_XHttpCrackUrl` | stub |
-| xam | xam | `NetDll_XHttpDoWork` | stub |
+| xam | xam | `NetDll_XHttpCloseHandle` | any360 |
+| xam | xam | `NetDll_XHttpConnect` | any360 |
+| xam | xam | `NetDll_XHttpCrackUrl` | any360 |
+| xam | xam | `NetDll_XHttpDoWork` | any360 |
 | xam | xam | `NetDll_XHttpOpen` | any360 |
-| xam | xam | `NetDll_XHttpOpenRequest` | stub |
-| xam | xam | `NetDll_XHttpQueryHeaders` | stub |
-| xam | xam | `NetDll_XHttpReadData` | stub |
-| xam | xam | `NetDll_XHttpReceiveResponse` | stub |
-| xam | xam | `NetDll_XHttpSendRequest` | stub |
-| xam | xam | `NetDll_XHttpSetOption` | stub |
-| xam | xam | `NetDll_XHttpSetStatusCallback` | stub |
-| xam | xam | `NetDll_XHttpShutdown` | stub |
+| xam | xam | `NetDll_XHttpOpenRequest` | any360 |
+| xam | xam | `NetDll_XHttpQueryHeaders` | any360 |
+| xam | xam | `NetDll_XHttpReadData` | any360 |
+| xam | xam | `NetDll_XHttpReceiveResponse` | any360 |
+| xam | xam | `NetDll_XHttpSendRequest` | any360 |
+| xam | xam | `NetDll_XHttpSetOption` | any360 |
+| xam | xam | `NetDll_XHttpSetStatusCallback` | any360 |
+| xam | xam | `NetDll_XHttpShutdown` | any360 |
 | xam | xam | `NetDll_XHttpStartup` | any360 |
-| xam | xam | `NetDll_XHttpWriteData` | stub |
+| xam | xam | `NetDll_XHttpWriteData` | any360 |
 | xam | xam | `NetDll_XNetCleanup` | any360 |
 | xam | xam | `NetDll_XNetConnect` | any360 |
 | xam | xam | `NetDll_XNetCreateKey` | any360 |
 | xam | xam | `NetDll_XNetDnsLookup` | any360 |
 | xam | xam | `NetDll_XNetDnsRelease` | any360 |
-| xam | xam | `NetDll_XNetGetConnectStatus` | any360 |
+| xam | xam | `NetDll_XNetGetConnectStatus` | stub |
 | xam | xam | `NetDll_XNetGetDebugXnAddr` | any360 |
 | xam | xam | `NetDll_XNetGetEthernetLinkStatus` | any360 |
 | xam | xam | `NetDll_XNetGetTitleXnAddr` | any360 |
 | xam | xam | `NetDll_XNetQosListen` | any360 |
 | xam | xam | `NetDll_XNetQosLookup` | any360 |
 | xam | xam | `NetDll_XNetQosRelease` | any360 |
-| xam | xam | `NetDll_XNetRegisterKey` | any360 |
+| xam | xam | `NetDll_XNetRegisterKey` | stub |
 | xam | xam | `NetDll_XNetServerToInAddr` | any360 |
 | xam | xam | `NetDll_XNetSetSystemLinkPort` | any360 |
 | xam | xam | `NetDll_XNetStartup` | any360 |
 | xam | xam | `NetDll_XNetUnregisterInAddr` | any360 |
-| xam | xam | `NetDll_XNetUnregisterKey` | any360 |
+| xam | xam | `NetDll_XNetUnregisterKey` | stub |
 | xam | xam | `NetDll_XNetXnAddrToInAddr` | any360 |
 | xam | xam | `NetDll_XNetXnAddrToMachineId` | any360 |
 | xam | xam | `NetDll_XnpLogonGetStatus` | any360 |
@@ -341,27 +341,27 @@ The 326 kernel and XAM functions the title imports, by the group a title switche
 | audio | xboxkrnl | `XMASetOutputBufferReadOffset` | any360 |
 | audio | xboxkrnl | `XMASetOutputBufferValid` | any360 |
 | video | xboxkrnl | `VdCallGraphicsNotificationRoutines` | any360 |
-| video | xboxkrnl | `VdEnableDisableClockGating` | any360 |
+| video | xboxkrnl | `VdEnableDisableClockGating` | unbound |
 | video | xboxkrnl | `VdEnableRingBufferRPtrWriteBack` | any360 |
-| video | xboxkrnl | `VdGetCurrentDisplayGamma` | any360 |
-| video | xboxkrnl | `VdGetCurrentDisplayInformation` | any360 |
+| video | xboxkrnl | `VdGetCurrentDisplayGamma` | unbound |
+| video | xboxkrnl | `VdGetCurrentDisplayInformation` | unbound |
 | video | xboxkrnl | `VdGetSystemCommandBuffer` | any360 |
 | video | xboxkrnl | `VdInitializeEngines` | any360 |
 | video | xboxkrnl | `VdInitializeRingBuffer` | any360 |
 | video | xboxkrnl | `VdInitializeScalerCommandBuffer` | any360 |
-| video | xboxkrnl | `VdIsHSIOTrainingSucceeded` | any360 |
-| video | xboxkrnl | `VdPersistDisplay` | any360 |
-| video | xboxkrnl | `VdQueryVideoFlags` | any360 |
-| video | xboxkrnl | `VdQueryVideoMode` | any360 |
-| video | xboxkrnl | `VdRetrainEDRAM` | any360 |
-| video | xboxkrnl | `VdRetrainEDRAMWorker` | any360 |
-| video | xboxkrnl | `VdSetDisplayMode` | any360 |
-| video | xboxkrnl | `VdSetDisplayModeOverride` | any360 |
+| video | xboxkrnl | `VdIsHSIOTrainingSucceeded` | unbound |
+| video | xboxkrnl | `VdPersistDisplay` | unbound |
+| video | xboxkrnl | `VdQueryVideoFlags` | unbound |
+| video | xboxkrnl | `VdQueryVideoMode` | unbound |
+| video | xboxkrnl | `VdRetrainEDRAM` | unbound |
+| video | xboxkrnl | `VdRetrainEDRAMWorker` | unbound |
+| video | xboxkrnl | `VdSetDisplayMode` | unbound |
+| video | xboxkrnl | `VdSetDisplayModeOverride` | unbound |
 | video | xboxkrnl | `VdSetGraphicsInterruptCallback` | any360 |
 | video | xboxkrnl | `VdSetSystemCommandBufferGpuIdentifierAddress` | any360 |
 | video | xboxkrnl | `VdShutdownEngines` | any360 |
 | video | xboxkrnl | `VdSwap` | any360 |
-| video | xam | `XGetVideoMode` | any360 |
+| video | xam | `XGetVideoMode` | unbound |
 
 </details>
 
@@ -379,7 +379,7 @@ What `any360::gfx` handles of the Xbox 360 GPU (the same for every title; a titl
 | shader ALU vector | 30 | 0 | 30 |
 | shader control flow | 16 | 0 | 16 |
 | shader fetch | 9 | 0 | 9 |
-| texture formats | 42 | 0 | 42 |
+| texture formats | 42 | 1 | 43 |
 | vertex formats | 15 | 0 | 15 |
 
 ## Game code
@@ -388,7 +388,21 @@ Every function of the executable by module (named address ranges; the rest by 1 
 
 | Module | Kind | Functions | Instructions | Native | Verified | Still recompiled | Native share |
 |---|---|---|---|---|---|---|---|
-| default.xex (the game) | game | 165,696 | 6,911,362 | 0 | 0 | 165,696 | 0% |
+| default.xex (the game) | game | 152,891 | 6,246,869 | 0 | 0 | 152,891 | 0% |
+| Quazal Rendez-Vous (OnlineCore and Rendez-Vous client) | middleware | 6,251 | 228,578 | 0 | 0 | 6,251 | 0% |
+| Havok Physics 2010.2.0 | middleware | 2,242 | 145,341 | 0 | 0 | 2,242 | 0% |
+| XDK audio (XAudio, XMA) | library | 972 | 67,537 | 0 | 0 | 972 | 0% |
+| XDK D3D runtime | library | 639 | 38,961 | 0 | 0 | 639 | 0% |
+| C runtime (CRT) | library | 516 | 30,618 | 0 | 0 | 516 | 0% |
+| Lua 5.1 | middleware | 552 | 26,648 | 0 | 0 | 552 | 0% |
+| XAPI (Win32 layer over the kernel and XAM) | library | 410 | 25,174 | 0 | 0 | 410 | 0% |
+| libcurl (version not established) | middleware | 226 | 21,617 | 0 | 0 | 226 | 0% |
+| libpng 1.2.15 | library | 182 | 17,866 | 0 | 0 | 182 | 0% |
+| Bink video | middleware | 136 | 17,566 | 0 | 0 | 136 | 0% |
+| XDK D3DX and XGraphics (shader compiler) | library | 357 | 16,984 | 0 | 0 | 357 | 0% |
+| XDK Xbox Live and voice (XOnline, XHV) | library | 213 | 13,257 | 0 | 0 | 213 | 0% |
+| zlib 1.2.5 | library | 78 | 8,094 | 0 | 0 | 78 | 0% |
+| zlib 1.2.3 | library | 31 | 6,252 | 0 | 0 | 31 | 0% |
 
 <details><summary>The 0 rewritten functions</summary>
 
