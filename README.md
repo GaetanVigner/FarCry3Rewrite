@@ -63,6 +63,11 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
 <!-- title_readme:stages end -->
+
+### What still runs on ReXGlue
+
+- **System calls: 17 of 326.** 12 display calls that Any360 has but does not bind yet: `VdEnableDisableClockGating`, `VdGetCurrentDisplayGamma`, `VdGetCurrentDisplayInformation`, `VdIsHSIOTrainingSucceeded`, `VdPersistDisplay`, `VdQueryVideoFlags`, `VdQueryVideoMode`, `VdRetrainEDRAM`, `VdRetrainEDRAMWorker`, `VdSetDisplayMode`, `VdSetDisplayModeOverride` and `XGetVideoMode`. 5 audio calls that Any360 does not have: `XAudioGetDuckerLevel`, `XAudioGetDuckerThreshold`, `XAudioGetDuckerAttackTime`, `XAudioGetDuckerReleaseTime` and `XAudioGetDuckerHoldTime`.
+- **The base of the recompiled code:** the recompiler itself, the processor state and guest memory, startup, logging and settings.
 <!-- title_readme:built-on begin 2d3aab28 -->
 ## Built on
 
